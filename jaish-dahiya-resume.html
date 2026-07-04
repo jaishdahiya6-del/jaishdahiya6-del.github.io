@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaish Dahiya - Professional Resume</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0B132B',
+                        darkCard: '#1C2541',
+                        accentTeal: '#10B981', // Match the green/teal from the image
+                        accentBlue: '#3B82F6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Print Stylesheet Optimization */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+                color: #111827 !important;
+            }
+            /* Force light theme colors on print */
+            .dark-print-override {
+                background-color: white !important;
+                color: #111827 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .print-text-primary { color: #111827 !important; }
+            .print-text-secondary { color: #4B5563 !important; }
+            .print-text-accent { color: #059669 !important; } /* Emerald */
+            .print-border { border-color: #E5E7EB !important; }
+            @page {
+                size: A4;
+                margin: 1.5cm;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-darkBg dark:text-slate-100 min-h-screen transition-colors duration-200 font-sans antialiased">
+
+    <!-- Sticky Navigation & Controls Bar -->
+    <header class="no-print sticky top-0 z-50 bg-white/80 dark:bg-darkCard/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-accentTeal animate-pulse"></span>
+                <span class="font-semibold text-sm tracking-wider uppercase opacity-75">Interactive Resume</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-darkBg hover:bg-slate-200 dark:hover:bg-slate-800 transition-all border border-slate-200 dark:border-slate-700" title="Switch Theme">
+                    <!-- Sun Icon (Light Mode) -->
+                    <svg id="sun-icon" class="w-5 h-5 text-amber-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14.25 12a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                    </svg>
+                    <!-- Moon Icon (Dark Mode) -->
+                    <svg id="moon-icon" class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+                
+                <!-- Print/PDF Button -->
+                <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-medium shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    Save as PDF / Print
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Resume Container -->
+    <main class="max-w-4xl mx-auto my-8 md:my-12 p-6 md:p-12 bg-white dark:bg-darkCard rounded-2xl shadow-xl dark:shadow-2xl/10 border border-slate-100 dark:border-slate-800/80 transition-all duration-200 dark-print-override">
+        
+        <!-- HEADER SECTION -->
+        <section class="border-b pb-8 border-slate-200 dark:border-slate-800 print-border flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white print-text-primary">
+                    JAISH DAHIYA
+                </h1>
+                <p class="text-lg md:text-xl font-semibold text-accentTeal mt-1 print-text-accent">
+                    Data Scientist & Python Developer
+                </p>
+            </div>
+            
+            <!-- Contact Info Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 text-sm text-slate-600 dark:text-slate-300 print-text-secondary">
+                <a href="mailto:jaishdahiya2@gmail.com" class="flex items-center gap-2.5 hover:text-accentTeal transition-colors">
+                    <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    jaishdahiya2@gmail.com
+                </a>
+                <span class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    Delhi NCR, India
+                </span>
+                <a href="tel:+919466376550" class="flex items-center gap-2.5 hover:text-accentTeal transition-colors">
+                    <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    +91 9466376550
+                </a>
+                <a href="https://linkedin.com/in/jaish-dahiya-5a9753395" target="_blank" class="flex items-center gap-2.5 hover:text-accentTeal transition-colors">
+                    <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                    linkedin.com/in/jaish-dahiya-5a9753395
+                </a>
+                <a href="https://github.com/jaishdahiya6-del" target="_blank" class="flex items-center gap-2.5 hover:text-accentTeal transition-colors sm:col-span-2">
+                    <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482C19.138 20.193 22 16.44 22 12.017 22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                    github.com/jaishdahiya6-del
+                </a>
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL SUMMARY -->
+        <section class="mt-8">
+            <h2 class="text-xs font-bold tracking-widest text-slate-400 uppercase border-b pb-1 border-slate-200 dark:border-slate-800 print-border">
+                Professional Summary
+            </h2>
+            <p class="mt-3 text-sm md:text-base leading-relaxed text-slate-700 dark:text-slate-300 print-text-secondary">
+                Results-driven Data Scientist and Python Developer with expertise in executing end-to-end data pipelines, exploratory data analysis (EDA), and predictive modeling. Proficient in transforming raw, unstructured datasets into actionable business intelligence using SQL, Python, and Power BI. Experienced in building automated workflows and deploying analytical dashboards that directly optimize strategic decision-making. Thrives in fast-paced, remote, and startup environments.
+            </p>
+        </section>
+
+        <!-- TECHNICAL SKILLS -->
+        <section class="mt-8">
+            <h2 class="text-xs font-bold tracking-widest text-slate-400 uppercase border-b pb-1 border-slate-200 dark:border-slate-800 print-border">
+                Technical Skills
+            </h2>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-3 bg-slate-50 dark:bg-darkCard/50 border border-slate-100 dark:border-slate-800 rounded-lg print-border">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-accentTeal print-text-accent">Languages & Frameworks</span>
+                    <span class="block text-sm text-slate-800 dark:text-slate-200 mt-1 print-text-primary">Python (Pandas, NumPy, Scikit-Learn, Matplotlib, Seaborn), SQL</span>
+                </div>
+                <div class="p-3 bg-slate-50 dark:bg-darkCard/50 border border-slate-100 dark:border-slate-800 rounded-lg print-border">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-accentTeal print-text-accent">Data Science & ML</span>
+                    <span class="block text-sm text-slate-800 dark:text-slate-200 mt-1 print-text-primary">Machine Learning, Predictive Modeling, Statistical Analysis, Exploratory Data Analysis (EDA)</span>
+                </div>
+                <div class="p-3 bg-slate-50 dark:bg-darkCard/50 border border-slate-100 dark:border-slate-800 rounded-lg print-border">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-accentTeal print-text-accent">Databases & Tools</span>
+                    <span class="block text-sm text-slate-800 dark:text-slate-200 mt-1 print-text-primary">MongoDB, Advanced Excel, Power BI, Git/GitHub</span>
+                </div>
+                <div class="p-3 bg-slate-50 dark:bg-darkCard/50 border border-slate-100 dark:border-slate-800 rounded-lg print-border">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-accentTeal print-text-accent">Automation & Web Integration</span>
+                    <span class="block text-sm text-slate-800 dark:text-slate-200 mt-1 print-text-primary">n8n Workflow Automation, WordPress REST API Integration</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS & PORTFOLIO -->
+        <section class="mt-8">
+            <h2 class="text-xs font-bold tracking-widest text-slate-400 uppercase border-b pb-1 border-slate-200 dark:border-slate-800 print-border">
+                Projects & Portfolio
+            </h2>
+            <div class="mt-5 space-y-6">
+                <!-- Project 1 -->
+                <div class="group relative">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-1">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-accentTeal transition-colors print-text-primary">
+                            Netflix Content Strategy & Analytics Platform
+                        </h3>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0 print-border print-text-secondary">
+                            Python, EDA, Content Strategy
+                        </span>
+                    </div>
+                    <ul class="mt-2 list-disc list-outside pl-4 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 print-text-secondary">
+                        <li>Engineered an exploratory data analysis (EDA) pipeline in Python to analyze a comprehensive dataset of over 8,800 titles, uncovering critical macro trends in content production and regional distribution.</li>
+                        <li>Implemented complex data cleaning and feature engineering techniques using Pandas and NumPy to handle missing values and standardize unstructured text data for downstream modeling.</li>
+                    </ul>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-1">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-accentTeal transition-colors print-text-primary">
+                            Big Tech Stock Market Analysis & Forecasting
+                        </h3>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0 print-border print-text-secondary">
+                            Python, Financial Modeling, Visualization
+                        </span>
+                    </div>
+                    <ul class="mt-2 list-disc list-outside pl-4 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 print-text-secondary">
+                        <li>Developed a financial data analytics engine using Python to ingest, clean, and analyze historical market data from major technology firms.</li>
+                        <li>Utilized statistical modeling and visualization libraries (Matplotlib, Seaborn) to track stock volatility, moving averages, and historical correlation matrices to assist with forecasting.</li>
+                    </ul>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group relative">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-1">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-accentTeal transition-colors print-text-primary">
+                            Enterprise Sales Performance Dashboard
+                        </h3>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0 print-border print-text-secondary">
+                            Power BI, SQL, ETL, Dashboard Design
+                        </span>
+                    </div>
+                    <ul class="mt-2 list-disc list-outside pl-4 space-y-1.5 text-sm text-slate-700 dark:text-slate-300 print-text-secondary">
+                        <li>Designed and deployed an end-to-end interactive Power BI dashboard tracking core sales KPIs, revenue velocity, and regional growth metrics.</li>
+                        <li>Wrote complex SQL queries to extract, transform, and load (ETL) transactional data from multiple relational sources, improving data retrieval and query execution efficiency.</li>
+                        <li>Conducted seasonal trend analysis to identify high-performing quarters, presenting visual insights directly to stakeholders to guide inventory planning.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION & TRAINING -->
+        <section class="mt-8">
+            <h2 class="text-xs font-bold tracking-widest text-slate-400 uppercase border-b pb-1 border-slate-200 dark:border-slate-800 print-border">
+                Education & Training
+            </h2>
+            <div class="mt-5 space-y-5">
+                <!-- Gateway University Degree -->
+                <div class="flex flex-col sm:flex-row justify-between items-start gap-1">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white print-text-primary">
+                            Bachelor of Technology in Computer Science (B.Tech.)
+                        </h3>
+                        <p class="text-sm font-semibold text-accentTeal mt-0.5 print-text-accent">
+                            Gateway University
+                        </p>
+                    </div>
+                    <div class="text-left sm:text-right shrink-0">
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-300 print-text-secondary">2026 – 2029</span>
+                        <span class="block text-xs font-bold text-slate-400 uppercase tracking-wide">Currently Enrolled</span>
+                    </div>
+                </div>
+
+                <!-- DUCAT India -->
+                <div class="flex flex-col sm:flex-row justify-between items-start gap-1">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white print-text-primary">
+                            Data Science Specialization
+                        </h3>
+                        <p class="text-sm font-semibold text-accentTeal mt-0.5 print-text-accent">
+                            DUCAT India <span class="text-xs font-medium text-slate-400 dark:text-slate-500 normal-case ml-1">| Noida, India</span>
+                        </p>
+                        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed print-text-secondary">
+                            Completed advanced coursework and hands-on application of predictive modeling, machine learning algorithms, and statistical computing.
+                        </p>
+                    </div>
+                    <div class="text-left sm:text-right shrink-0">
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-300 print-text-secondary">2025 – 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section class="mt-8">
+            <h2 class="text-xs font-bold tracking-widest text-slate-400 uppercase border-b pb-1 border-slate-200 dark:border-slate-800 print-border">
+                Certifications
+            </h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="flex items-center gap-2.5 p-3 bg-slate-50 dark:bg-darkCard/50 border border-slate-100 dark:border-slate-800 rounded-lg print-border">
+                    <svg class="w-5 h-5 text-accentTeal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                    </svg>
+                    <span class="text-xs font-medium text-slate-800 dark:text-slate-200 print-text-primary">Artificial Intelligence Fundamentals <span class="block text-[10px] text-slate-400">IBM Certified</span></span>
+                </div>
+                <div class="flex items-center gap-2.5 p-3 bg-slate-50 dark:bg-darkCard/50 border border-slate-100 dark:border-slate-800 rounded-lg print-border">
+                    <svg class="w-5 h-5 text-accentTeal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                    </svg>
+                    <span class="text-xs font-medium text-slate-800 dark:text-slate-200 print-text-primary">Introduction to Data Science <span class="block text-[10px] text-slate-400">SkillUp Online</span></span>
+                </div>
+                <div class="flex items-center gap-2.5 p-3 bg-slate-50 dark:bg-darkCard/50 border border-slate-100 dark:border-slate-800 rounded-lg print-border">
+                    <svg class="w-5 h-5 text-accentTeal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                    </svg>
+                    <span class="text-xs font-medium text-slate-800 dark:text-slate-200 print-text-primary">Advanced Excel Applications <span class="block text-[10px] text-slate-400">SkillUp Online</span></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Instruction (Screen only) -->
+    <footer class="no-print max-w-4xl mx-auto pb-16 px-6 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>💡 Tip: For best printing or PDF conversion results, click "Save as PDF", set margins to "None", and ensure "Background graphics" is enabled in your browser settings.</p>
+    </footer>
+
+    <!-- Interactive Theme & UI Logic -->
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                html.classList.add('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
